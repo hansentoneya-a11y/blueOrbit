@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Premium Fonts */
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+
+  /* Luxury Theme Colors - Black & Gold */
+  --color-background: #0A0A0A; /* rich black */
+  --color-foreground: #FAFAFA;
+
+  --color-primary: #D4AF37; /* gold */
+  --color-primary-foreground: #000000;
+
+  --color-secondary: #171717; /* dark gray */
+  --color-secondary-foreground: #F5F5F5;
+
+  --color-accent: #FACC15; /* soft gold highlight */
+  --color-accent-foreground: #000000;
+
+  --color-muted: #737373;
+  --color-muted-foreground: #E5E5E5;
+
+  --color-card: rgba(212, 175, 55, 0.06); /* gold glass */
+  --color-border: rgba(212, 175, 55, 0.15);
+
+  --radius: 1rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+
+    /* luxury gold glow */
+    background-image: 
+      radial-gradient(at 20% 20%, rgba(212, 175, 55, 0.18) 0px, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(250, 204, 21, 0.12) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Glass UI utilities */
+@utility glass {
+  @apply bg-secondary/40 backdrop-blur-xl border border-primary/20;
+}
+
+@utility glass-hover {
+  @apply hover:bg-secondary/60 hover:border-primary/40 transition-all duration-300;
+}
